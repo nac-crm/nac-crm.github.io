@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is inside the bridge | nac</title><meta name="description" content="The five parts of nac in plain words, with the technical names we have in mind. Planned, not built yet.">
+<link rel="stylesheet" href="site.css"></head>
+<body>
+<div class="notbuilt"><b>Planned, not built yet.</b> nac is an idea we are shaping in the open. The people and organisations in the stories are made up.</div>
+<div class="wrap"><header class="top"><a class="brand" href="index.html"><span></span>nac</a><nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="index.html#stories">Films and stories</a><a href="design.html" aria-current="page">The design</a><a href="about.html">About</a></nav></header></div>
+<main>
+<div class="wrap narrow"><article><h1>What is inside the bridge</h1>
+<p>This is the planned design of nac. Nothing here is built, and any of it may change. Each part has a plain name from our stories, and a technical name for engineers.</p>
+<img src="pictures/layers.png" alt="Five walls standing one behind another on a bridge: front door, helpers, waiting room, strongroom and reading room." loading="lazy">
+<h2 id="the-five-parts">The five parts</h2>
+<table><thead><tr><th>Plain name</th><th>What it does</th><th>Technical name we have in mind</th></tr></thead><tbody><tr><td><strong>Front door</strong></td><td>Asks short, clear questions. Scans files. Keeps one copy if a request is sent twice. Gives a case number</td><td>Accessible web form, malware scan, idempotency key</td></tr><tr><td><strong>Helpers</strong></td><td>Check who is asking, and send messages</td><td>Sign-in service, email or text service</td></tr><tr><td><strong>Waiting room</strong></td><td>Checks that nothing is missing, then holds requests safely when it is busy or the record is closed for an update</td><td>Validation, message queue, automatic retry</td></tr><tr><td><strong>Strongroom</strong></td><td>Keeps the record: owner, clock, private details and logbook</td><td>Microsoft Dataverse, role-based access, audit trail</td></tr><tr><td><strong>Reading room</strong></td><td>Lets leaders see patterns without seeing names</td><td>Read-only reports from a copy</td></tr></tbody></table>
+<p>They are separate so that a problem or a change in one does not bring down the rest. A small organisation may not need every part.</p>
+<h2 id="how-a-request-is-wrapped">How a request is wrapped</h2>
+<p>The request itself stays as the person wrote it. Five things are added around it:</p>
+<ol><li><strong>An address label:</strong> who it is from, and a case number.</li><li><strong>An owner's band:</strong> one named person, and a cover.</li><li><strong>A clock:</strong> it counts the days that matter in that organisation. It can also count back from a date that can't move, or count days of silence.</li><li><strong>A lock:</strong> who may open it. Private details stay covered until someone with the right role gives a reason.</li><li><strong>A logbook:</strong> each change and each look, with the name and the time.</li></ol>
+<h2 id="choices-we-have-made">Choices we have made</h2>
+<ul><li><strong>One owner, not a team.</strong> When everybody owns a request, nobody does.</li><li><strong>What, not why.</strong> People see what they have to do. Only those who need the private reason can open it.</li><li><strong>Nothing is thrown away.</strong> If a request can't be handled automatically, a person looks at it.</li><li><strong>Someone at risk is never left in a queue.</strong> A person is told straight away.</li><li><strong>Parts can be swapped.</strong> For example, councils and state-funded schools <a href="https://notifications.service.gov.uk/features/who-can-use-notify">can use GOV.UK Notify</a> to send messages, but charities and universities can't. They would use another service in the same place.</li><li><strong>The records belong to the organisation.</strong> It can take them all away at any time.</li></ul>
+<h2 id="built-on-what">Built on what?</h2>
+<p>We plan to build first on Microsoft's platform, because many organisations of this size already use Microsoft 365. An open-source version is a later possibility, not a promise.</p>
+</article></div>
+</main>
+<footer><div class="wrap cols"><div><strong>nac</strong>: every request has a home.<br>Planned, not built yet. Nobody is using it yet.</div>
+<div>Questions and corrections: <a href="https://github.com/nac-crm/crm/issues/new/choose">open an issue on GitHub</a><br>and leave out names and case details.</div>
+<div>The narrators are AI voices, not real people.<br><a href="about.html#rights">How these pages may be used</a></div></div></footer>
+<script src="site.js"></script>
+</body></html>
